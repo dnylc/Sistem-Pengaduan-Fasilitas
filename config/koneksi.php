@@ -1,20 +1,10 @@
-
 <?php
-$host = "127.0.0.1";
-$dbname = "db_pengaduan_fasilitas";
-$username = "root";
-$password = "";
 
-try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password
-    );
+$localConfig = __DIR__ . '/koneksi.local.php';
 
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
-} catch (PDOException $e) {
-    die("Koneksi database gagal: " . $e->getMessage());
+if (!file_exists($localConfig)) {
+    http_response_code(500);
+    exit('File konfigurasi database lokal tidak ditemukan.');
 }
+
+require_once $localConfig;

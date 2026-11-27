@@ -1,0 +1,15 @@
+
+# Environment dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+config/koneksi.local.php
+
+# File upload pengguna
+/uploads/*
+!/uploads/.htaccess
+!/uploads/index.html
+
+# File sistem
+.DS_Store
+Thumbs.db
