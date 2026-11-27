@@ -1,0 +1,672 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+    --navy: #001B48;
+    --dark-blue: #02457A;
+    --blue: #018ABE;
+    --sky: #97CADB;
+    --pale: #D6E8EE;
+    --white: #ffffff;
+    --text: #26364b;
+    --muted: #6b7b8e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+}
+
+a {
+    text-decoration: none;
+}
+
+.navbar {
+    height: 82px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    box-shadow: 0 2px 15px rgba(0, 27, 72, 0.06);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+}
+
+.brand-logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.brand h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+}
+
+.brand span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-login, .btn-register {
+    padding: 11px 21px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.btn-login {
+    color: var(--navy);
+    border: 1px solid var(--pale);
+}
+
+.btn-register, .btn-primary {
+    background: var(--navy);
+    color: white;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 90px 10%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 60px;
+    background: linear-gradient(120deg, #f3f9fc, #e4f2f7);
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.2;
+    color: var(--navy);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero-content > p {
+    max-width: 550px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.btn-primary, .btn-outline, .btn-light {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.btn-outline {
+    border: 1px solid var(--sky);
+    color: var(--navy);
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.visual-card {
+    width: 310px;
+    padding: 35px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 20px 50px rgba(0, 27, 72, 0.12);
+}
+
+.visual-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--pale);
+    color: var(--dark-blue);
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.visual-card h3 {
+    color: var(--navy);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.visual-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.visual-line {
+    height: 1px;
+    background: #e8edf2;
+    margin: 25px 0;
+}
+
+.visual-status {
+    font-size: 12px;
+    color: var(--dark-blue);
+    font-weight: 600;
+}
+
+.visual-status span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22a06b;
+    margin-right: 7px;
+}
+
+.section {
+    padding: 85px 10%;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px;
+    border: 1px solid #e6eef2;
+    border-radius: 14px;
+    transition: 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 27, 72, 0.08);
+}
+
+.feature-icon {
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.complaints {
+    background: #f7fafc;
+}
+
+.empty-state {
+    max-width: 600px;
+    margin: auto;
+    padding: 45px 25px;
+    text-align: center;
+    background: white;
+    border: 1px dashed var(--sky);
+    border-radius: 14px;
+}
+
+.empty-icon {
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--pale);
+    color: var(--dark-blue);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.empty-state h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.cta {
+    padding: 70px 10%;
+    text-align: center;
+    background: var(--navy);
+    color: white;
+}
+
+.cta h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: var(--pale);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.btn-light {
+    background: white;
+    color: var(--navy);
+}
+
+footer {
+    padding: 30px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.footer-brand h3 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        height: auto;
+        padding: 18px 6%;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .nav-buttons {
+        gap: 7px;
+    }
+
+    .btn-login, .btn-register {
+        padding: 9px 12px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero-visual {
+        justify-content: flex-start;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 7%;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* ===== INFORA LOGIN PAGE ===== */
+.login-page{min-height:100vh;margin:0;background:#f3f7fa;color:#24364b;font-family:'DM Sans',Arial,sans-serif}
+.login-shell{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;max-width:1250px;margin:auto;padding:54px 6%;gap:7%;align-items:center}
+.login-intro{padding:25px 0}
+.login-brand{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:35px;font-weight:800;color:#001B48;letter-spacing:-1px}
+.login-brand span{color:#018ABE}
+.login-kicker{font-size:11px;letter-spacing:1.8px;font-weight:800;color:#018ABE;margin:35px 0 15px}
+.login-intro h1{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:clamp(34px,4vw,53px);line-height:1.17;letter-spacing:-1.8px;color:#001B48;margin:0}
+.login-intro h1 span{color:#018ABE}
+.login-description{font-size:15px;line-height:1.8;color:#66788a;max-width:470px;margin:22px 0}
+.login-note{display:flex;align-items:flex-start;gap:13px;max-width:450px;background:#e4f1f6;border-radius:12px;padding:15px 17px;margin-top:35px}
+.login-note p{margin:0;color:#35536a;font-size:13px;line-height:1.65}
+.note-mark{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;background:#018ABE;color:#fff;font-weight:700}
+.back-home{display:inline-block;margin-top:45px;color:#02457A;font-size:13px;font-weight:700}
+.login-card{background:#fff;border:1px solid #e5edf2;border-radius:20px;padding:clamp(25px,4vw,43px);box-shadow:0 18px 55px rgba(0,27,72,.09);width:100%;max-width:500px;justify-self:center}
+.card-heading .login-kicker{margin:0 0 10px}
+.card-heading h2{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#001B48;font-size:28px;margin:0 0 8px}
+.card-heading>p:last-child{color:#7b8997;font-size:13px;margin:0 0 25px}
+.role-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:25px}
+.role-option{cursor:pointer;position:relative}
+.role-option input{position:absolute;opacity:0}
+.role-content{display:flex;align-items:center;gap:10px;border:1.5px solid #dce6ec;border-radius:12px;padding:13px 11px;min-height:66px;transition:.2s}
+.role-option input:checked+.role-content{border-color:#018ABE;background:#edf8fc;box-shadow:0 0 0 2px rgba(1,138,190,.08)}
+.role-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#e5f1f6;color:#02457A;font-size:20px}
+.role-content strong,.role-content small{display:block}
+.role-content strong{font-size:13px;color:#001B48}
+.role-content small{font-size:10px;color:#7b8997;margin-top:3px}
+.login-field{margin:17px 0}
+.login-field label{display:block;color:#30445a;font-size:12px;font-weight:700;margin-bottom:8px}
+.login-field input{width:100%;height:47px;border:1px solid #dce5eb;border-radius:9px;padding:0 13px;box-sizing:border-box;font-size:13px;outline:none;background:#fff}
+.login-field input:focus{border-color:#018ABE;box-shadow:0 0 0 3px rgba(1,138,190,.1)}
+.login-submit{width:100%;height:49px;border:0;border-radius:9px;background:#001B48;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;transition:.2s}
+.login-submit:hover{background:#02457A}
+.login-submit span{float:right;margin-right:12px;font-size:18px;line-height:15px}
+.register-prompt{text-align:center;color:#7b8997;font-size:12px;margin-top:23px}
+.register-prompt a{color:#018ABE;font-weight:700}
+.login-footnote{text-align:center;font-size:10px;color:#a1adb8;margin:28px 0 0}
+.login-error{background:#fff0f0;color:#a22;padding:11px 13px;border-radius:8px;font-size:12px;margin:0 0 15px}
+@media(max-width:850px){.login-shell{grid-template-columns:1fr;gap:25px;padding:35px 6%}.login-intro{padding:10px 0}.login-intro .login-kicker{margin-top:22px}.login-intro h1{font-size:36px}.login-note{margin-top:20px}.back-home{margin-top:22px}.login-card{max-width:520px}.login-footnote{margin-top:20px}}
+@media(max-width:430px){.role-options{grid-template-columns:1fr}.login-card{padding:23px}.login-intro h1{font-size:31px}}
+
+/* INFORA update: dashboard, tables, forms, and status labels */
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}
+.stat-card{background:#fff;border:1px solid #e7eaf0;border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(20,35,60,.04)}
+.stat-card span{display:block;color:#687386;font-size:13px;margin-bottom:10px}
+.stat-card strong{font-size:30px;color:#17243b}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.panel-heading,.page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.panel-heading{margin-bottom:16px}
+.panel-heading h2{margin:0}
+.page-heading{margin:28px 0 20px}
+.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:700;color:#5474ad}
+.status{display:inline-flex;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.status-wait{background:#fff3d9;color:#956100}
+.status-process{background:#e8f1ff;color:#2457a6}
+.status-done{background:#e4f7ed;color:#187548}
+.table small{color:#778195}
+.empty-cell{text-align:center;color:#7b8493;padding:28px!important}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field-wide{grid-column:1/-1}
+.check-line{display:flex;align-items:center;gap:9px;margin:16px 0}
+.history-item{border-left:3px solid #d8e3f5;padding:4px 0 4px 16px;margin:16px 0}
+.history-item small{display:block;color:#7b8493;margin-top:4px}
+.btn-small{padding:8px 12px;font-size:12px}
+.btn-full{width:100%;border:0;cursor:pointer}
+.auth-switch{margin-top:18px;color:#6d7789}
+.auth-switch a{font-weight:700}
+.nav-user-name{color:#586477;font-size:14px}
+@media(max-width:850px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.field-wide{grid-column:auto}.page-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.stats-grid{grid-template-columns:1fr}.panel-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* ================= INFORA: FORM DAFTAR, LOGIN, PENGADUAN & PUBLIK ================= */
+.auth-page{min-height:100vh;background:#f3f7fa;color:#26364b}
+.auth-layout{min-height:100vh;max-width:1320px;margin:auto;padding:48px 6%;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.auth-side{padding:20px 0}
+.auth-brand{font-family:'Plus Jakarta Sans',sans-serif;font-size:37px;font-weight:800;letter-spacing:-1.5px;color:var(--navy);text-decoration:none}
+.auth-brand span{color:var(--blue)}
+.auth-eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--blue);margin:28px 0 14px}
+.auth-side h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(34px,4vw,51px);line-height:1.18;letter-spacing:-1.7px;color:var(--navy);margin:0}
+.auth-side h1 span{color:var(--blue)}
+.auth-lead{font-size:14px;line-height:1.85;color:#718092;max-width:470px;margin:22px 0}
+.auth-info{display:flex;gap:13px;align-items:flex-start;max-width:470px;background:#e4f1f6;border-radius:13px;padding:16px;margin-top:28px}
+.auth-info>span{width:27px;height:27px;display:grid;place-items:center;flex:0 0 27px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800}
+.auth-info b{font-size:13px;color:var(--dark-blue)}
+.auth-info p{font-size:12px;line-height:1.65;color:#526b7e;margin:4px 0 0}
+.auth-back{display:inline-block;margin-top:32px;color:var(--dark-blue);font-size:12px;font-weight:700;text-decoration:none}
+.auth-card{width:100%;max-width:560px;justify-self:center;background:#fff;border:1px solid #e4edf2;border-radius:20px;padding:clamp(24px,3.4vw,42px);box-shadow:0 18px 55px rgba(0,27,72,.09)}
+.auth-card-head .auth-eyebrow{margin:0 0 10px}
+.auth-card-head h2{font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);font-size:27px;margin:0 0 8px}
+.auth-card-head>p:last-child{font-size:12px;color:#82909d;margin:0 0 22px}
+.auth-form .auth-field{margin:14px 0}
+.auth-field label{display:block;font-size:12px;font-weight:700;color:#30445a;margin-bottom:7px}
+.auth-field input,.auth-field select{width:100%;height:45px;border:1px solid #dce5eb;border-radius:9px;background:#fff;padding:0 12px;font:13px 'DM Sans',sans-serif;color:#24364b;outline:none;box-sizing:border-box}
+.auth-field input:focus,.auth-field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(1,138,190,.1)}
+.auth-field small{display:block;font-size:10px;line-height:1.5;color:#8996a3;margin-top:5px}
+.auth-submit{width:100%;height:49px;border:0;border-radius:9px;background:var(--navy);color:#fff;font:700 13px 'DM Sans',sans-serif;cursor:pointer;margin-top:12px;transition:.2s}
+.auth-submit:hover{background:var(--dark-blue)}
+.auth-submit span{float:right;margin-right:13px;font-size:17px}
+.auth-switch{text-align:center;font-size:11px;color:#7b8997;margin:20px 0 0}
+.auth-switch a{color:var(--blue);font-weight:700;text-decoration:none}
+.auth-foot{text-align:center;font-size:10px;color:#a1adb8;margin:24px 0 0}
+.auth-alert{padding:11px 13px;border-radius:8px;font-size:11px;line-height:1.6;margin:0 0 15px}
+.auth-alert-error,.alert.error{background:#fff0f0;color:#a22}
+.auth-role-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.auth-role{position:relative;cursor:pointer}
+.auth-role input{position:absolute;opacity:0}
+.auth-role>span{min-height:65px;padding:10px;display:flex;align-items:center;gap:10px;border:1.5px solid #dce6ec;border-radius:11px;transition:.2s}
+.auth-role input:checked+span{border-color:var(--blue);background:#edf8fc}
+.auth-role b{width:33px;height:33px;display:grid;place-items:center;border-radius:9px;background:#e5f1f6;color:var(--dark-blue);font-size:19px}
+.auth-role strong,.auth-role small{display:block}
+.auth-role strong{font-size:12px;color:var(--navy)}
+.auth-role small{font-size:9px;color:#82909d;margin-top:3px}
+
+/* Form pengaduan */
+.complaint-page{background:#f7fafc;min-height:100vh;padding-bottom:55px}
+.complaint-panel{max-width:1000px;margin:28px auto;padding:0 22px}
+.back-link{display:inline-block;color:var(--dark-blue);font-size:12px;font-weight:700;margin:4px 0 18px}
+.page-heading{margin-bottom:24px}
+.page-heading .eyebrow{font-size:10px}
+.page-heading h1{font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);font-size:30px;margin:8px 0}
+.page-heading p{color:var(--muted);font-size:13px}
+.complaint-panel-inner{background:#fff;border:1px solid #e7edf2;border-radius:17px;padding:clamp(20px,4vw,38px);box-shadow:0 10px 35px rgba(0,27,72,.045)}
+.complaint-form .field{margin:16px 0}
+.complaint-form .field label{display:block;font-size:12px;font-weight:700;color:#263c53;margin-bottom:8px}
+.complaint-form .control{width:100%;min-height:45px;padding:11px 13px;border:1px solid #dce5eb;border-radius:9px;background:#fff;color:#263c53;font:13px 'DM Sans',sans-serif;box-sizing:border-box;outline:none}
+.complaint-form textarea.control{resize:vertical;min-height:125px;line-height:1.65}
+.complaint-form .control:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(1,138,190,.1)}
+.complaint-form small{display:block;font-size:10px;color:#83909d;margin-top:6px}
+.form-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.form-section-title{display:flex;align-items:center;gap:13px;border-bottom:1px solid #e9eff3;padding-bottom:15px;margin:4px 0 18px}
+.form-section-title>span{width:36px;height:36px;display:grid;place-items:center;background:#e7f4f9;color:var(--blue);border-radius:10px;font-size:12px;font-weight:800}
+.form-section-title h2{font-size:15px;color:var(--navy);margin:0 0 4px}
+.form-section-title p{font-size:10px;color:#84919e;margin:0}
+.location-title{margin-top:28px}
+.form-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid #e9eff3}
+.form-actions .btn-primary,.form-actions .btn-outline{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;cursor:pointer}
+.form-actions .btn-primary{border:0;background:var(--navy);color:#fff}
+.form-actions .btn-primary:hover{background:var(--dark-blue)}
+.form-actions .btn-outline{border:1px solid #dce5eb;color:#526579;background:#fff}
+
+/* Kartu pengaduan publik pada homepage */
+.public-complaint-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.public-complaint-card{background:#fff;border:1px solid #e6edf2;border-radius:15px;padding:21px;box-shadow:0 8px 25px rgba(0,27,72,.045);transition:.2s}
+.public-complaint-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,27,72,.08)}
+.public-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.public-status{display:inline-flex;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.public-status.status-wait{background:#fff5df;color:#936600}
+.public-status.status-process{background:#e8f4fc;color:#17658c}
+.public-status.status-done{background:#e9f7ef;color:#267344}
+.public-date{font-size:10px;color:#8996a3}
+.public-complaint-card h3{font-size:15px;color:var(--navy);line-height:1.4;margin:0 0 9px}
+.public-complaint-card>p{font-size:11px;line-height:1.75;color:#718092;min-height:58px;margin:0 0 15px}
+.public-location{border-top:1px solid #edf1f4;padding-top:12px;color:#526b7e;font-size:10px;line-height:1.5}
+.public-location span{color:var(--blue);margin-right:7px;font-size:15px}
+@media(max-width:900px){.auth-layout{grid-template-columns:1fr;gap:25px;padding:30px 6%}.auth-side{padding:4px 0}.auth-side .auth-eyebrow{margin-top:18px}.auth-side h1{font-size:35px}.auth-back{margin-top:18px}.auth-card{max-width:620px}.public-complaint-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.auth-card{padding:22px}.auth-role-options{grid-template-columns:1fr 1fr}.form-two,.form-three{grid-template-columns:1fr;gap:0}.form-actions{flex-direction:column-reverse;align-items:stretch}.form-actions .btn-primary,.form-actions .btn-outline{width:100%}.public-complaint-grid{grid-template-columns:1fr}.auth-side h1{font-size:30px}.complaint-panel{padding:0 14px}}
+
+/* Input password dengan tombol tampil/sembunyi */
+.password-wrap{position:relative;display:flex;align-items:center;width:100%}
+.password-wrap input{padding-right:48px!important}
+.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#60758a;cursor:pointer;font-size:18px}
+.password-toggle:hover{background:#edf6fa;color:var(--blue)}
+.auth-alert-success,.alert.success{background:#eaf8f0;color:#17643b}
+
+
+/* ================= INFORA: DASHBOARD PELAPOR & ADMIN (halaman sesudah masuk) ================= */
+.app-page{background:#f7fafc;min-height:100vh;padding-bottom:55px}
+.app-page .container{width:100%;max-width:1120px;margin:0 auto;padding:8px 22px 0}
+.app-page .container>h1{font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);font-size:30px;margin:28px 0 8px}
+.app-page .page-heading h1{font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);font-size:30px;margin:8px 0}
+.app-page .page-heading .eyebrow{font-size:11px}
+.muted{color:var(--muted);font-size:13px}
+.back-link-wrap{margin-top:22px}
+.role-badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:#edf6fa;color:var(--dark-blue);font-size:11px;font-weight:700}
+.navbar .nav-buttons{flex-wrap:wrap;justify-content:flex-end}
+
+.panel{background:#fff;border:1px solid #e7eaf0;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 8px 24px rgba(20,35,60,.04)}
+.panel h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;color:var(--navy);margin-bottom:14px}
+.panel-heading h2{margin-bottom:0}
+.sub-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--navy);margin:22px 0 12px}
+
+.alert{padding:12px 16px;border-radius:10px;background:#e8f4fc;color:#17658c;font-size:13px;line-height:1.6;margin:16px 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border:1px solid transparent;border-radius:8px;background:var(--navy);color:#fff;font:700 13px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--dark-blue)}
+.btn.alt{background:#fff;color:var(--navy);border-color:#dce5eb}
+.btn.alt:hover{background:#edf6fa}
+.btn.danger{background:#fff0f0;color:#a22;border-color:#f3c9c9}
+.btn.danger:hover{background:#fbdcdc}
+.btn.btn-small{min-height:32px;padding:0 12px;font-size:12px}
+.btn:disabled{opacity:.6;cursor:wait}
+
+.tablebox{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{text-align:left;padding:12px 14px;background:#f3f7fa;color:#4a5b70;font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.table td{padding:14px;border-bottom:1px solid #eef1f5;vertical-align:top;line-height:1.5}
+.table tbody tr:hover{background:#fafcfd}
+.table-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.table-actions form{margin:0}
+.badge-pub{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:999px;background:#e9f7ef;color:#267344;font-size:10px;font-weight:700}
+
+.field{margin:0 0 16px}
+.field label{display:block;font-size:12px;font-weight:700;color:#263c53;margin-bottom:8px}
+.control{width:100%;min-height:44px;padding:10px 13px;border:1px solid #dce5eb;border-radius:9px;background:#fff;color:#263c53;font:13px 'DM Sans',sans-serif;outline:none}
+.control:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(1,138,190,.1)}
+textarea.control{min-height:100px;resize:vertical;line-height:1.6}
+.form-grid{align-items:start}
+.form-grid .field{margin:0}
+.form-buttons{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.form-grid .form-buttons{grid-column:1/-1}
+.check-line{font-size:13px;line-height:1.5}
+
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.filter-bar .field{margin:0;flex:1 1 200px}
+.filter-actions{display:flex;gap:8px}
+
+.detail-list{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px 20px;font-size:14px;line-height:1.65}
+.detail-list dt{font-weight:700;color:#4a5b70}
+.detail-list dd{color:var(--text);overflow-wrap:anywhere}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:16px}
+.photo-grid img{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid #e7eaf0}
+
+.progress-steps{display:flex;list-style:none;margin:6px 0 4px;padding:0}
+.progress-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;text-align:center}
+.progress-steps li+li::before{content:"";position:absolute;top:15px;right:50%;width:100%;height:3px;background:#e1e8ee;z-index:0}
+.progress-steps li.is-done+li::before,.progress-steps li.is-current::before{background:var(--blue)}
+.progress-steps li:first-child::before{display:none}
+.step-dot{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e1e8ee;color:#6b7b8e;font-size:13px;font-weight:700}
+.step-label{font-size:12px;font-weight:600;color:#6b7b8e}
+.progress-steps li.is-done .step-dot{background:var(--blue);color:#fff}
+.progress-steps li.is-current .step-dot{background:var(--navy);color:#fff;box-shadow:0 0 0 4px rgba(0,27,72,.12)}
+.progress-steps li.is-done .step-label,.progress-steps li.is-current .step-label{color:var(--navy)}
+.history-item p{margin-top:8px;line-height:1.65;font-size:14px}
+
+@media(max-width:700px){
+  .app-page .container{padding:8px 14px 0}
+  .detail-list{grid-template-columns:1fr;gap:4px}
+  .detail-list dd{margin-bottom:10px}
+  .panel{padding:18px}
+  .navbar .nav-buttons{width:100%;justify-content:space-between}
+  .step-label{font-size:11px}
+}
+
+/* Input fasilitas lainnya */
+#custom-facility-wrap[hidden] {
+    display: none !important;
+}
+
+#custom-facility-wrap {
+    margin-top: 12px;
+}
+
+#custom-facility-wrap .control {
+    width: 100%;
+    box-sizing: border-box;
+}
