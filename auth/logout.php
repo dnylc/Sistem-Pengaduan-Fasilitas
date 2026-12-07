@@ -1,4 +1,8 @@
 <?php
+/**
+ * FUNGSI FILE: Mengakhiri sesi login pengguna agar akun keluar dari sistem dengan aman.
+ * Baca bagian proses PHP untuk memahami validasi, akses database, dan alur halaman.
+ */
 require_once __DIR__ . '/../config/app.php';
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {

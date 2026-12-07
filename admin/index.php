@@ -1,4 +1,8 @@
 <?php
+/**
+ * FUNGSI FILE: Dashboard admin untuk melihat ringkasan, daftar pengaduan, pencarian, dan penyaringan berdasarkan status.
+ * Baca bagian proses PHP untuk memahami validasi, akses database, dan alur halaman.
+ */
 require_once __DIR__ . '/../config/app.php';
 need_admin();
 
@@ -34,7 +38,7 @@ $sql = "SELECT
             c.is_published,
             u.full_name,
             COALESCE(f.facility_name, c.custom_facility_name) AS facility_name,
-            COALESCE(NULLIF(c.reported_location, ''), f.location_detail) AS location_detail
+            NULLIF(c.reported_location, '') AS location_detail
         FROM complaints c
         JOIN users u ON u.user_id = c.reporter_id
         LEFT JOIN facilities f ON f.facility_id = c.facility_id"

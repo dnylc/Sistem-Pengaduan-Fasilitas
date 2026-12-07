@@ -1,4 +1,8 @@
 <?php
+/**
+ * FUNGSI FILE: Menangani pendaftaran akun baru, validasi data, penyimpanan password hash, dan pemilihan peran.
+ * Baca bagian proses PHP untuk memahami validasi, akses database, dan alur halaman.
+ */
 require_once __DIR__ . '/../config/app.php';
 if (!empty($_SESSION['user_id'])) go(home_url('../'));
 $error = '';

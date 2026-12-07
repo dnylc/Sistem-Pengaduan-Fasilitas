@@ -1,4 +1,8 @@
 <?php
+/**
+ * FUNGSI FILE: Memproses autentikasi pengguna dengan email dan password, lalu mengarahkan pengguna ke dashboard sesuai perannya.
+ * Baca bagian proses PHP untuk memahami validasi, akses database, dan alur halaman.
+ */
 require_once __DIR__ . '/../config/app.php';
 if (!empty($_SESSION['user_id'])) go(home_url('../'));
 $error = '';
@@ -49,7 +53,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <label class="auth-role"><input type="radio" name="login_as" value="Admin" <?= $selectedRole === 'Admin' ? 'checked' : '' ?>><span><b>▦</b><div><strong>Admin</strong><small>Administrator Prodi</small></div></span></label>
 </div>
 <div class="auth-field"><label for="identity">Email</label><input id="identity" name="identity" value="<?= e($_POST['identity'] ?? '') ?>" placeholder="nama@email.com" required autocomplete="username"></div>
-<div class="auth-field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" name="password" placeholder="Masukkan password" required autocomplete="current-password"><button class="password-toggle" type="button" data-toggle-password="password" aria-label="Tampilkan password">◉</button></div></div>
+<div class="auth-field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" name="password" placeholder="Masukkan password" required autocomplete="current-password"><button
+    class="password-toggle"
+    type="button"
+    data-toggle-password="password"
+    aria-label="Tampilkan password"
+    title="Tampilkan password"
+>
+    <!-- Ikon mata terbuka -->
+    <svg class="icon-eye" xmlns="http://www.w3.org/2000/svg"
+         width="22" height="22" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+        <circle cx="12" cy="12" r="3"/>
+    </svg>
+
+    <!-- Ikon mata dicoret -->
+    <svg class="icon-eye-off" xmlns="http://www.w3.org/2000/svg"
+         width="22" height="22" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3l18 18"/>
+        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+        <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14.5 14.5 0 0 1-3 3.8"/>
+        <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+    </svg>
+</button></div></div>
 <button class="auth-submit" type="submit">Masuk <span>→</span></button>
 </form><p class="auth-switch">Belum punya akun? <a href="register.php">Daftar di sini</a></p><p class="auth-foot">INFORA · Program Studi Informatika</p></section>
 </main><script src="../assets/js/app.js"></script></body></html>

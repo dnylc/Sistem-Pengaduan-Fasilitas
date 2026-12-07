@@ -1,4 +1,9 @@
-<?php $navRole = $_SESSION['role'] ?? ''; ?>
+<?php
+/**
+ * FUNGSI FILE: Komponen navigasi untuk halaman setelah login; menu yang ditampilkan menyesuaikan peran Admin atau Pelapor.
+ * Baca bagian proses PHP untuk memahami validasi, akses database, dan alur halaman.
+ */
+ $navRole = $_SESSION['role'] ?? ''; ?>
 <header class="navbar">
 <a class="brand" href="../index.php"><div class="brand-logo">I</div><div><h2>INFORA</h2><span>Informatika UNTAN</span></div></a>
 <nav>
