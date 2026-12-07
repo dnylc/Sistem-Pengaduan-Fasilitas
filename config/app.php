@@ -1,4 +1,8 @@
 <?php
+/**
+ * FUNGSI FILE: File konfigurasi aplikasi yang memuat sesi, koneksi database, fungsi bantuan, pemeriksaan hak akses, dan format data.
+ * Baca bagian proses PHP untuk memahami validasi, akses database, dan alur halaman.
+ */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -56,4 +60,58 @@ function home_url(string $base = '../'): string {
 function fmt_date($value): string {
     $time = strtotime((string)$value);
     return $time ? date('d M Y, H:i', $time) : '-';
+}
+
+
+/**
+ * Memeriksa kata kasar pada teks pengaduan.
+ * Pemeriksaan dilakukan di server agar tidak dapat dilewati dengan mengubah HTML.
+ */
+function mengandung_kata_kasar(string $teks): bool
+{
+    $daftarKataKasar = [
+        'anjing', 'asu', 'bangsat', 'bajingan', 'brengsek', 'kampret',
+        'goblok', 'tolol', 'kontol', 'memek', 'ngentot', 'jancuk',
+        'tai', 'fuck', 'shit', 'bitch','kimak'
+    ];
+
+    foreach ($daftarKataKasar as $kata) {
+        $pola = '/(?<![\\p{L}\\p{N}_])' . preg_quote($kata, '/') . '(?![\\p{L}\\p{N}_])/iu';
+        if (preg_match($pola, $teks) === 1) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * Status hanya boleh bergerak satu tahap ke depan.
+ * Status Selesai adalah status final dan tidak dapat dibuka kembali.
+ */
+function validasi_perubahan_status(string $statusLama, string $statusBaru): bool
+{
+    $alurStatus = [
+        'Menunggu Verifikasi' => 'Diproses',
+        'Diproses' => 'Selesai',
+    ];
+
+    return isset($alurStatus[$statusLama])
+        && $alurStatus[$statusLama] === $statusBaru;
+}
+
+/** Membuat token CSRF untuk melindungi formulir yang mengubah data. */
+function csrf_token(): string
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+/** Memastikan permintaan POST berasal dari formulir sesi pengguna yang sah. */
+function csrf_valid(): bool
+{
+    return isset($_POST['csrf_token'], $_SESSION['csrf_token'])
+        && is_string($_POST['csrf_token'])
+        && hash_equals($_SESSION['csrf_token'], $_POST['csrf_token']);
 }

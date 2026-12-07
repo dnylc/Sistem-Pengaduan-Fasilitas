@@ -1,4 +1,8 @@
 <?php
+/**
+ * FUNGSI FILE: Formulir pelapor untuk mengirim pengaduan, memilih kategori/fasilitas/lokasi, dan mengunggah foto pendukung.
+ * Baca bagian proses PHP untuk memahami validasi, akses database, dan alur halaman.
+ */
 require_once __DIR__ . '/../config/app.php';
 need_pelapor();
 
@@ -15,8 +19,17 @@ $locations = [
 ];
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_valid()) {
+        http_response_code(403);
+        $error = 'Permintaan tidak valid atau sesi formulir telah kedaluwarsa. Muat ulang halaman lalu coba kembali.';
+    }
     $title = trim($_POST['complaint_title'] ?? '');
     $description = trim($_POST['complaint_description'] ?? '');
+
+    // Tolak pengaduan apabila judul atau deskripsi mengandung kata kasar.
+    if (mengandung_kata_kasar($title) || mengandung_kata_kasar($description)) {
+        $error = 'Pengaduan tidak dapat dikirim karena judul atau deskripsi mengandung kata kasar. Gunakan bahasa yang sopan.';
+    }
     $facilityChoice = $_POST['facility_id'] ?? '';
     $isOtherFacility = ($facilityChoice === 'other');
     $facilityId = $isOtherFacility ? 0 : (int)$facilityChoice;
@@ -29,16 +42,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $validLocation = isset($locations[$building][$floor]) && in_array($room, $locations[$building][$floor], true);
     $reportedLocation = $validLocation ? "$building, $floor, $room" : '';
 
-    if (
+    if (!$error && (
     $title === '' ||
     $description === '' ||
     $categoryId < 1 ||
     (!$isOtherFacility && $facilityId < 1) ||
     ($isOtherFacility && $customFacilityName === '') ||
     !$validLocation
-) {
+)) {
     $error = 'Lengkapi semua informasi pengaduan dan lokasi fasilitas.';
-} elseif (!$isOtherFacility) {
+} elseif (!$error && !$isOtherFacility) {
 
     $validFacility = $pdo->prepare(
         'SELECT facility_id, category_id
@@ -119,6 +132,7 @@ $insert->execute([
 <div class="page-heading"><span class="eyebrow">FORMULIR PELAPORAN</span><h1>Buat Pengaduan</h1><p>Jelaskan fasilitas yang bermasalah dan tentukan lokasi secara tepat.</p></div>
 <?php if ($error): ?><div class="alert error"><?= e($error) ?></div><?php endif; ?>
 <section class="panel complaint-panel-inner"><form class="complaint-form" method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
 <div class="form-section-title"><span>01</span><div><h2>Informasi pengaduan</h2><p>Isi informasi utama mengenai masalah fasilitas.</p></div></div>
 <div class="field"><label for="complaint_title">Judul pengaduan</label><input class="control" id="complaint_title" name="complaint_title" maxlength="150" value="<?= e($_POST['complaint_title'] ?? '') ?>" placeholder="Contoh: AC tidak dingin" required></div>
 <div class="form-two">

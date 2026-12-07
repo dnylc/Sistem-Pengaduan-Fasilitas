@@ -1,4 +1,8 @@
 <?php
+/**
+ * FUNGSI FILE: Dashboard pelapor untuk melihat ringkasan dan riwayat pengaduan yang dibuat oleh akun yang sedang login.
+ * Baca bagian proses PHP untuk memahami validasi, akses database, dan alur halaman.
+ */
 require_once __DIR__ . '/../config/app.php';
 need_pelapor();
 $q = $pdo->prepare("SELECT 
@@ -8,7 +12,7 @@ $q = $pdo->prepare("SELECT
                         c.status, 
                         c.complaint_date,
                         COALESCE(f.facility_name, c.custom_facility_name) AS facility_name,
-                        COALESCE(NULLIF(c.reported_location, ''), f.location_detail) AS location_detail
+                        NULLIF(c.reported_location, '') AS location_detail
                     FROM complaints c 
                     LEFT JOIN facilities f ON f.facility_id = c.facility_id
                     WHERE c.reporter_id = ?

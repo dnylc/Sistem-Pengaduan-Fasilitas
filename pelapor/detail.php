@@ -1,4 +1,8 @@
 <?php
+/**
+ * FUNGSI FILE: Menampilkan detail pengaduan milik pelapor, termasuk status dan catatan tindak lanjut dari admin.
+ * Baca bagian proses PHP untuk memahami validasi, akses database, dan alur halaman.
+ */
 require_once __DIR__ . '/../config/app.php';
 need_pelapor();
 $id = (int)($_GET['id'] ?? 0);
@@ -6,7 +10,7 @@ $id = (int)($_GET['id'] ?? 0);
 // Hanya pengaduan milik akun yang sedang masuk yang dapat dibuka.
 $q = $pdo->prepare("SELECT c.complaint_id, c.complaint_title, c.complaint_description, c.status, c.complaint_date, c.is_published,
                            f.facility_name, cat.category_name,
-                           COALESCE(NULLIF(c.reported_location, ''), f.location_detail) AS location_detail
+                           NULLIF(c.reported_location, '') AS location_detail
                     FROM complaints c
                     LEFT JOIN facilities f ON f.facility_id = c.facility_id
                     LEFT JOIN categories cat ON cat.category_id = f.category_id
