@@ -1,3 +1,8 @@
+-- PANDUAN MEMBACA SQL: file ini berisi perintah untuk membuat atau menyesuaikan struktur database INFORA.
+-- BACKUP database terlebih dahulu sebelum menjalankan migrasi ini.
+-- Migrasi mempertahankan baris akun/pengaduan; tidak mengisi email palsu.
+-- Jalankan melalui HeidiSQL pada database db_pengaduan_fasilitas.
+
 USE db_pengaduan_fasilitas;
 
 -- 1) Username tidak lagi wajib (pendaftaran memakai nama lengkap, email, password, role).
@@ -25,6 +30,17 @@ SET @sql = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
   'ALTER TABLE complaints ADD COLUMN reported_location VARCHAR(255) NULL', 'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
+-- 4b) Kolom fasilitas khusus dan lokasi kejadian yang diisi pelapor.
+SET @sql = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
+               WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'complaints' AND COLUMN_NAME = 'custom_facility_name') = 0,
+  'ALTER TABLE complaints ADD COLUMN custom_facility_name VARCHAR(150) NULL AFTER facility_id', 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
+               WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'complaints' AND COLUMN_NAME = 'facility_id' AND IS_NULLABLE = 'NO') > 0,
+  'ALTER TABLE complaints MODIFY facility_id INT NULL', 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
 -- 5) Email harus unik (data lama yang NULL tetap diperbolehkan)
 SET @sql = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.STATISTICS
                WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users'
@@ -32,16 +48,11 @@ SET @sql = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.STATISTICS
   'CREATE UNIQUE INDEX uq_users_email ON users (email)', 'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
--- 6) Akun pelapor lama diberi jenis pengguna default
-UPDATE users SET user_type = 'Mahasiswa' WHERE user_type IS NULL AND role = 'Pelapor';
+-- Jenis pengguna akun lama yang masih NULL perlu disesuaikan secara manual
+-- (Mahasiswa atau Dosen), agar tidak salah mengklasifikasikan pengguna.
 
--- 6b) Akun contoh bawaan dump belum punya email, padahal login memakai email.
---     Hanya mengisi yang masih kosong. Ganti/hapus baris ini bila tidak diperlukan.
-SET @sql = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
-               WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'username') > 0,
-  'UPDATE users SET email = CONCAT(username, ''@sigap.local'') WHERE email IS NULL AND username IN (''admin'', ''mahasiswa'')',
-  'SELECT 1');
-PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+-- Email akun lama yang masih NULL harus diperbarui dengan email asli
+-- melalui pengelolaan akun/database. Tidak dibuatkan email contoh otomatis.
 
 -- 7) Pastikan tabel foto dan riwayat tindak lanjut tersedia
 CREATE TABLE IF NOT EXISTS complaint_photos (
@@ -64,5 +75,18 @@ CREATE TABLE IF NOT EXISTS complaint_updates (
   CONSTRAINT fk_sigap_update_complaint FOREIGN KEY (complaint_id) REFERENCES complaints(complaint_id) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT fk_sigap_update_admin FOREIGN KEY (admin_id) REFERENCES users(user_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- 8) Hapus kolom deskripsi dan lokasi detail dari master fasilitas.
+-- Aman dijalankan berulang: kolom hanya dihapus jika masih tersedia.
+SET @sql = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
+               WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'facilities' AND COLUMN_NAME = 'description') > 0,
+  'ALTER TABLE facilities DROP COLUMN description', 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql = IF((SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
+               WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'facilities' AND COLUMN_NAME = 'location_detail') > 0,
+  'ALTER TABLE facilities DROP COLUMN location_detail', 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
 SELECT 'Migrasi database selesai. Refresh website.' AS hasil;
