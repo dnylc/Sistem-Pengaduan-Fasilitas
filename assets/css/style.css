@@ -670,3 +670,290 @@ textarea.control{min-height:100px;resize:vertical;line-height:1.6}
     width: 100%;
     box-sizing: border-box;
 }
+
+
+/* =========================================================
+   TEMA BERANDA INFORA
+   Bagian ini mengatur tampilan halaman publik dengan identitas warna biru INFORA,
+   sudut membulat, foto besar, dan
+   komposisi bersih. Gaya dashboard dan formulir tetap dipertahankan.
+   ========================================================= */
+.home-page {
+    --blue-900: #001B48;
+    --blue-800: #02457A;
+    --blue-700: #018ABE;
+    --blue-600: #3A9FC5;
+    --blue-100: #D6E8EE;
+    --cream: #f4f9fb;
+    --ink: #26364b;
+    --muted-home: #6b7b8e;
+    background: var(--cream);
+    color: var(--ink);
+}
+.home-page .home-navbar {
+    position: relative;
+    z-index: 5;
+    min-height: 82px;
+    height: auto;
+    padding: 14px clamp(22px, 6vw, 92px);
+    background: rgba(250, 251, 246, .97);
+    box-shadow: 0 5px 25px rgba(0, 27, 72, .07);
+}
+.home-page .brand { color: var(--blue-900); gap: 11px; }
+.home-page .brand-logo {
+    width: 45px; height: 45px; border-radius: 50%;
+    background: var(--blue-800); color: #fff;
+}
+.home-page .brand h2 { color: var(--blue-900); letter-spacing: .04em; }
+.home-page .brand-copy span {
+    display: block; color: #6b7b8e; font-size: 9px;
+    letter-spacing: .13em; font-weight: 700;
+}
+.home-page .home-navbar nav { gap: clamp(15px, 2.6vw, 34px); }
+.home-page .home-navbar nav a { color: #40566c; font-size: 13px; }
+.home-page .home-navbar nav a:hover { color: var(--blue-700); }
+.home-page .btn-login, .home-page .btn-register {
+    border-radius: 30px; padding: 11px 20px; font-size: 12px;
+}
+.home-page .btn-login { border-color: #cfe1e9; color: var(--blue-800); }
+.home-page .btn-register, .home-page .btn-primary {
+    background: var(--blue-800); color: white;
+}
+.home-page .btn-register:hover, .home-page .btn-primary:hover { background: var(--blue-900); }
+
+/* Foto gedung menjadi latar utama hero, dengan lapisan gelap agar teks terbaca. */
+.home-page .hero-photo {
+    position: relative;
+    min-height: min(650px, 76vw);
+    padding: clamp(75px, 10vw, 135px) clamp(28px, 9vw, 135px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--blue-900);
+}
+.home-page .hero-image, .home-page .hero-shade {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.home-page .hero-image { z-index: -2; object-fit: cover; object-position: center 52%; }
+.home-page .hero-shade {
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(0, 27, 72, .86) 0%, rgba(2, 69, 122, .68) 48%, rgba(1, 138, 190, .12) 100%);
+}
+.home-page .hero-content { max-width: 700px; color: #fff; }
+.home-page .hero-tag {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 9px 14px; border-radius: 30px;
+    background: rgba(247, 251, 255, .17); color: #f4f9fb;
+    font-size: 10px; font-weight: 700; letter-spacing: .13em;
+    backdrop-filter: blur(8px);
+}
+.home-page .tag-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #97CADB; box-shadow: 0 0 0 4px rgba(151,202,219,.20);
+}
+.home-page .hero h1 {
+    color: #fff; font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(40px, 5.4vw, 68px); line-height: 1.12;
+    letter-spacing: -.025em; margin: 24px 0 18px;
+}
+.home-page .hero h1 span { color: #97CADB; }
+.home-page .hero-content > p {
+    color: rgba(255,255,255,.86); max-width: 540px;
+    font-size: 15px; line-height: 1.85;
+}
+.home-page .hero-buttons { margin-top: 30px; gap: 12px; flex-wrap: wrap; }
+.home-page .hero .btn-primary, .home-page .btn-hero-outline {
+    border-radius: 30px; padding: 14px 22px; font-size: 12px;
+}
+.home-page .hero .btn-primary {
+    background: #018ABE; color: white; box-shadow: 0 8px 22px rgba(0,0,0,.15);
+}
+.home-page .hero .btn-primary span, .home-page .btn-light span { margin-left: 10px; }
+.home-page .btn-hero-outline {
+    display: inline-block; border: 1px solid rgba(255,255,255,.58);
+    color: white; background: rgba(255,255,255,.08);
+}
+.home-page .btn-hero-outline:hover { background: rgba(255,255,255,.18); }
+.home-page .hero-caption {
+    position: absolute; right: clamp(25px, 6vw, 90px); bottom: 30px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+    color: rgba(255,255,255,.83); font-size: 10px; letter-spacing: .08em;
+}
+.home-page .hero-caption span:first-child { font-size: 17px; font-weight: 800; letter-spacing: .18em; }
+
+/* Panel ringkasan yang sedikit menumpuk di bawah hero seperti referensi. */
+.home-page .quick-info {
+    position: relative; z-index: 2;
+    width: min(1080px, calc(100% - 48px)); margin: -28px auto 0;
+    padding: 22px 30px; border-radius: 22px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    background: #fff; box-shadow: 0 14px 38px rgba(0, 27, 72, .12);
+}
+.home-page .quick-info-item { display: flex; align-items: center; gap: 13px; }
+.home-page .quick-icon {
+    flex: 0 0 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--blue-100);
+    color: var(--blue-800); font-size: 12px; font-weight: 800;
+}
+.home-page .quick-info-item strong, .home-page .quick-info-item small { display: block; }
+.home-page .quick-info-item strong { color: var(--blue-900); font-size: 13px; }
+.home-page .quick-info-item small { color: var(--muted-home); font-size: 11px; margin-top: 4px; }
+
+/* Area tentang dibuat seperti panel editorial dua kolom dengan foto gedung. */
+.home-page .home-about {
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    gap: clamp(35px, 7vw, 90px); padding-top: 100px; padding-bottom: 90px;
+}
+.home-page .about-photo-wrap {
+    position: relative; min-height: 330px; border-radius: 22px;
+    overflow: hidden; box-shadow: 0 16px 35px rgba(37, 59, 39, .13);
+}
+.home-page .about-photo-wrap img { width: 100%; height: 100%; min-height: 330px; object-fit: cover; display: block; }
+.home-page .about-photo-label {
+    position: absolute; left: 18px; bottom: 18px; padding: 10px 14px;
+    color: white; background: rgba(32,61,43,.84); border-radius: 30px;
+    font-size: 10px; letter-spacing: .1em; font-weight: 700;
+}
+.home-page .about-copy .eyebrow, .home-page .section-heading .eyebrow,
+.home-page .home-cta .eyebrow { color: var(--blue-700); }
+.home-page .about-copy h2 {
+    color: var(--blue-900); font: 700 clamp(28px, 3.2vw, 42px)/1.2 'Playfair Display', Georgia, serif;
+    margin: 16px 0;
+}
+.home-page .about-copy p { color: #6b7b8e; font-size: 14px; line-height: 1.9; }
+.home-page .text-link {
+    display: inline-block; margin-top: 24px; color: var(--blue-800);
+    font-size: 13px; font-weight: 800;
+}
+.home-page .text-link span { margin-left: 8px; }
+
+/* Kartu fitur menggunakan latar putih dan efek hover yang halus. */
+.home-page .features-section { background: #edf6fa; }
+.home-page .section-heading h2 {
+    color: var(--blue-900); font: 700 clamp(27px, 3vw, 36px)/1.2 'Playfair Display', Georgia, serif;
+}
+.home-page .section-heading p { color: #6b7b8e; }
+.home-page .feature-grid { gap: 18px; }
+.home-page .feature-card {
+    padding: 30px; border: 1px solid #d9e9ef; border-radius: 18px;
+    background: #fff; box-shadow: 0 8px 24px rgba(0,27,72,.04);
+}
+.home-page .feature-card:hover { transform: translateY(-5px); box-shadow: 0 15px 32px rgba(0,27,72,.10); }
+.home-page .feature-icon {
+    width: 43px; height: 43px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--blue-100); color: var(--blue-800);
+    font-size: 12px; margin-bottom: 20px;
+}
+.home-page .feature-card h3 { color: var(--blue-900); }
+.home-page .feature-card p { color: #6b7b8e; }
+
+/* Daftar pengaduan publik tetap mengambil data dinamis dari database. */
+.home-page .home-complaints { background: #fafaf6; }
+.home-page .public-complaint-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+}
+.home-page .public-complaint-card {
+    background: #fff; border: 1px solid #dceaf0; border-radius: 16px;
+    padding: 22px; box-shadow: 0 7px 22px rgba(0,27,72,.045);
+}
+.home-page .public-complaint-card h3 { color: var(--blue-900); margin: 16px 0 9px; }
+.home-page .public-complaint-card p { color: #6b7b8e; font-size: 13px; line-height: 1.7; }
+.home-page .public-location { margin-top: 17px; color: var(--blue-700); font-size: 12px; }
+
+/* Ajakan terakhir dan footer menggunakan palet biru INFORA yang sama. */
+.home-page .home-cta {
+    background: var(--blue-900); padding: 76px 10%;
+}
+.home-page .home-cta .eyebrow { color: #97CADB; }
+.home-page .home-cta h2 {
+    color: #fff; font: 700 clamp(28px, 3vw, 38px)/1.2 'Playfair Display', Georgia, serif;
+    margin: 14px 0;
+}
+.home-page .home-cta p { color: #d6e8ee; }
+.home-page .home-cta .btn-light {
+    background: #D6E8EE; color: var(--blue-900); border-radius: 30px;
+}
+.home-page .home-footer {
+    background: #f4f9fb; color: #6b7b8e; padding: 28px clamp(22px, 8vw, 110px);
+}
+.home-page .footer-brand h3 { color: var(--blue-900); letter-spacing: .13em; }
+.home-page .footer-brand p { font-size: 9px; letter-spacing: .12em; }
+
+/* Penyesuaian responsif untuk tablet dan ponsel. */
+@media (max-width: 850px) {
+    .home-page .home-navbar { padding: 15px 5%; }
+    .home-page .home-navbar nav { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; }
+    .home-page .hero-photo { min-height: 590px; padding: 85px 7%; }
+    .home-page .hero-shade { background: linear-gradient(90deg, rgba(0,27,72,.88), rgba(2,69,122,.52)); }
+    .home-page .home-about { grid-template-columns: 1fr; padding-top: 75px; }
+    .home-page .about-photo-wrap { min-height: 280px; }
+    .home-page .about-photo-wrap img { min-height: 280px; }
+    .home-page .public-complaint-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+    .home-page .home-navbar { gap: 13px; }
+    .home-page .brand-copy span { font-size: 8px; }
+    .home-page .home-navbar nav { gap: 15px; }
+    .home-page .home-navbar nav a { font-size: 11px; }
+    .home-page .nav-buttons { margin-left: auto; }
+    .home-page .btn-login, .home-page .btn-register { padding: 9px 13px; }
+    .home-page .hero-photo { min-height: 590px; padding: 72px 7%; }
+    .home-page .hero h1 { font-size: clamp(37px, 10vw, 48px); }
+    .home-page .hero-content > p { font-size: 13px; }
+    .home-page .hero-caption { right: 7%; bottom: 18px; font-size: 8px; }
+    .home-page .quick-info { grid-template-columns: 1fr; padding: 20px; gap: 17px; margin-top: -18px; }
+    .home-page .home-about { padding: 65px 7%; }
+    .home-page .features-section, .home-page .home-complaints { padding: 65px 7%; }
+    .home-page .feature-grid, .home-page .public-complaint-grid { grid-template-columns: 1fr; }
+    .home-page .home-cta { padding: 62px 7%; }
+    .home-page .home-footer { align-items: flex-start; }
+}
+/* Tombol untuk menampilkan dan menyembunyikan password */
+.password-toggle {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #60758a;
+    cursor: pointer;
+}
+
+/* Ukuran ikon mata */
+.password-toggle svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+/* Kondisi awal: hanya mata terbuka yang terlihat */
+.password-toggle .icon-eye {
+    display: block;
+}
+
+.password-toggle .icon-eye-off {
+    display: none;
+}
+
+/* Ketika password ditampilkan: ganti menjadi mata dicoret */
+.password-toggle.is-visible .icon-eye {
+    display: none;
+}
+
+.password-toggle.is-visible .icon-eye-off {
+    display: block;
+}
+
+.password-toggle:hover {
+    background: #edf6fa;
+    color: var(--blue);
+}
